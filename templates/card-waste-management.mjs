@@ -1,103 +1,108 @@
-import { renderTerminalDefs, renderPaneChrome, renderPrompt } from './shared.mjs';
-import { createTerminalLine } from '../scripts/text-to-path.mjs';
+import {
+  renderTerminalDefs,
+  renderBaseStyles,
+  renderPaneChrome,
+  renderPrompt,
+  renderTagRow
+} from './shared.mjs';
 
-export function renderCardWasteManagementSvg(theme, config) {
+export function renderCardWasteManagementSvg(theme) {
   const t = theme;
-  const W = 1200;
-  const H = 640;
+  const W = 1100;
+  const H = 440;
 
-  // Description & Readme summary lines
-  const summaryLines = [
-    [ { text: '# Waste Management System — Oracle PL/SQL', fill: t.accentMint, font: 'bold' } ],
-    [ { text: 'Relational database architecture for municipal logistics & billing.', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'KEY CAPABILITIES:', fill: t.accentAmber, font: 'bold' } ],
-    [ { text: '• 11 normalized 3NF relational tables with strict foreign integrity', fill: t.fg } ],
-    [ { text: '• PL/SQL triggers enforcing vehicle weight & payload safety limits', fill: t.fg } ],
-    [ { text: '• Automated billing procedures computed on weight tier & category', fill: t.fg } ],
-    [ { text: '• Audit tables capturing schedule modifications & fee updates', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'TECH STACK:', fill: t.accentAmber, font: 'bold' } ],
-    [
-      { text: '[Oracle SQL] ', fill: t.accentMint },
-      { text: '[PL/SQL Triggers] ', fill: t.accentPeriwinkle },
-      { text: '[Stored Procedures] ', fill: t.accentAmber }
-    ],
-    [
-      { text: '[Relational 3NF] ', fill: t.fg },
-      { text: '[Transaction ACID] ', fill: t.accentMint },
-      { text: '[Audit Logging]', fill: t.fgMuted }
-    ]
+  const tags = [
+    { label: 'Oracle',     fg: t.accentAmber,      bg: t.accentAmberDim,      border: t.accentAmber },
+    { label: 'PL/SQL',     fg: t.accentMint,       bg: t.accentMintDim,       border: t.accentMint },
+    { label: 'Node.js',    fg: t.accentPeriwinkle, bg: t.accentPeriwinkleDim, border: t.border },
+    { label: 'Express',    fg: t.fgMuted,          bg: t.surfaceElevated,     border: t.border },
+    { label: 'JavaScript', fg: t.fgMuted,          bg: t.surfaceElevated,     border: t.border }
   ];
 
-  const summarySvg = summaryLines.map((line, idx) => {
-    if (line.length === 1 && line[0].text === '') return '';
-    const rendered = createTerminalLine(line, {
-      x: 50,
-      y: 185 + idx * 24,
-      fontSize: 13
-    });
-    return rendered.svg;
-  }).join('\n');
-
-  // Secondary command prompt for Repo URL
-  const repoPrompt = renderPrompt(50, 570, theme, 'git remote get-url origin # github.com/Satvik-4web/dbms-project', false);
-
-  // TUI Scene Still: Oracle PL/SQL Transaction Flow
-  const tuiHeader = createTerminalLine([
-    { text: '┌── TUI SQL MONITOR: ORACLE PL/SQL ENGINE ──┐', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 185, fontSize: 13 }).svg;
-
-  const tuiLines = [
-    [ { text: '│ SQL> EXECUTE RecordCollection(T_04, 520);  │', fill: t.fg } ],
-    [ { text: '│ [TRIGGER trg_check_capacity] FIRED        │', fill: t.fgMuted } ],
-    [ { text: '│ Current: 4,820kg + 520kg > 5,000kg MAX     │', fill: t.accentAmber } ],
-    [ { text: '│ ORA-20001: Truck capacity exceeded         │', fill: t.accentRose, font: 'bold' } ],
-    [ { text: '│ TRANSACTION ABORTED ───> [ROLLBACK]        │', fill: t.accentRose, font: 'bold' } ],
-    [ { text: '├── RE-DISPATCH LOGISTICS: TRUCK T-08 ───────┤', fill: t.accentPeriwinkle } ],
-    [ { text: '│ SQL> EXECUTE RecordCollection(T_08, 520);  │', fill: t.fg } ],
-    [ { text: '│ Current: 2,100kg + 520kg = 2,620kg [SAFE]  │', fill: t.accentMint } ],
-    [ { text: '│ PL/SQL procedure successfully completed.   │', fill: t.accentMint, font: 'bold' } ],
-    [ { text: '│ TRANSACTION COMMITTED ─> [COMMIT 200 OK]   │', fill: t.accentMint, font: 'bold' } ],
-    [ { text: '└── AUDIT LOG: TRANSACTION #9402 RECORDED ───┘', fill: t.accentPeriwinkle } ]
-  ].map((l, i) => createTerminalLine(l, { x: 620, y: 215 + i * 24, fontSize: 13 }).svg).join('\n');
-
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Terminal project card for Waste Management System: Oracle PL/SQL relational transaction engine">
-  <title>Waste Management System — Terminal Card</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Waste Management System project card: Oracle PL/SQL and Node.js with triggers, ACID transactions, and 3NF/BCNF schema. Conceptual animated illustration.">
+  <title>Waste Management System — Oracle PL/SQL</title>
+  <desc>Oracle + Node.js system featuring PL/SQL procedures, functions, cursors, triggers (quantity validation and vehicle-capacity check), ACID transactions, 3NF/BCNF normalized schema, ER diagram, and project report.</desc>
   <defs>
     ${renderTerminalDefs(theme)}
   </defs>
+  ${renderBaseStyles(theme)}
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .flow-ok   { animation: showOk 8s ease-in-out infinite; }
+      .flow-err  { animation: showErr 8s ease-in-out infinite; }
+    }
+    @keyframes showOk {
+      0%, 46%  { opacity: 0.18; }
+      52%, 94% { opacity: 1; }
+      100%     { opacity: 0.18; }
+    }
+    @keyframes showErr {
+      0%, 44%  { opacity: 1; }
+      50%, 96% { opacity: 0.18; }
+      100%     { opacity: 1; }
+    }
+  </style>
 
-  ${renderPaneChrome(W, H, theme, { title: '~/projects/dbms-project', status: '[PL/SQL ACID]' })}
+  ${renderPaneChrome(W, H, theme, {
+    title: '~/projects/dbms-project',
+    status: 'BUILT',
+    statusColor: t.accentAmber,
+    statusBg: t.accentAmberDim,
+    statusBorder: t.accentAmber
+  })}
 
-  <!-- Command Prompt -->
-  <g transform="translate(0, 0)">
-    ${renderPrompt(50, 85, theme, 'cat dbms-project/README.md')}
+  ${renderPrompt(42, 76, theme, 'cat dbms-project/README.md', { pathLabel: '~/projects', fontSize: 14, cursor: false })}
+
+  <text x="42" y="128" font-size="24" font-weight="700" fill="${t.fg}">Waste Management System</text>
+  <text x="42" y="156" font-size="13.5" fill="${t.accentAmber}" font-weight="600">Oracle PL/SQL  +  Node.js / Express</text>
+
+  <g font-size="13" fill="${t.fgMuted}">
+    <text x="42" y="196"><tspan fill="${t.accentMint}">▸</tspan> PL/SQL procedures, functions, cursors &amp; triggers</text>
+    <text x="42" y="222"><tspan fill="${t.accentMint}">▸</tspan> Quantity validation &amp; vehicle-capacity checks</text>
+    <text x="42" y="248"><tspan fill="${t.accentMint}">▸</tspan> ACID transactions with explicit COMMIT / ROLLBACK</text>
+    <text x="42" y="274"><tspan fill="${t.accentMint}">▸</tspan> Schema normalised to 3NF / BCNF with ER diagram</text>
   </g>
 
-  <!-- Left Column: README output -->
-  <g>
-    ${summarySvg}
+  ${renderTagRow(42, 330, tags, 8)}
+
+  <line x1="596" y1="108" x2="596" y2="372" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <line x1="42" y1="384" x2="${W - 42}" y2="384" stroke="${t.borderSoft}" stroke-width="1"/>
+  ${renderPrompt(42, 414, theme, 'github.com/Satvik-4web/dbms-project', { pathLabel: '~', fontSize: 12.5, cmdColor: t.accentAmber, cursor: false })}
+
+  <!-- Right panel: ER / Trigger Flow illustration -->
+  <rect x="618" y="110" width="438" height="260" rx="10" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
+  <text x="636" y="136" font-size="11" font-weight="700" fill="${t.accentPeriwinkle}">ER TRIGGER FLOW  ·  ILLUSTRATION</text>
+  <line x1="636" y1="148" x2="1038" y2="148" stroke="${t.borderSoft}" stroke-width="1"/>
+
+  <!-- Nodes -->
+  <rect x="636" y="178" width="114" height="44" rx="7" fill="${t.surfaceElevated}" stroke="${t.border}" stroke-width="1"/>
+  <text x="693" y="205" font-size="11" font-weight="700" fill="${t.fg}" text-anchor="middle">HOUSEHOLD</text>
+
+  <line x1="750" y1="200" x2="778" y2="200" stroke="${t.fgSubtle}" stroke-width="1.3"/>
+  <rect x="778" y="178" width="116" height="44" rx="7" fill="${t.surfaceElevated}" stroke="${t.accentPeriwinkle}" stroke-width="1.2"/>
+  <text x="836" y="205" font-size="11" font-weight="700" fill="${t.accentPeriwinkle}" text-anchor="middle">COLLECTION</text>
+
+  <line x1="894" y1="200" x2="922" y2="200" stroke="${t.fgSubtle}" stroke-width="1.3"/>
+  <rect x="922" y="178" width="114" height="44" rx="7" fill="${t.surfaceElevated}" stroke="${t.border}" stroke-width="1"/>
+  <text x="979" y="205" font-size="11" font-weight="700" fill="${t.fg}" text-anchor="middle">VEHICLE</text>
+
+  <!-- Vertical line down to Trigger check -->
+  <line x1="836" y1="222" x2="836" y2="250" stroke="${t.accentAmber}" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+  <!-- Trigger Reject state -->
+  <g class="flow-err">
+    <rect x="636" y="252" width="400" height="44" rx="7" fill="${t.accentRoseDim}" stroke="${t.accentRose}" stroke-width="1.2"/>
+    <text x="652" y="271" font-size="11" font-weight="700" fill="${t.accentRose}">TRIGGER: REJECTED  →  ROLLBACK</text>
+    <text x="652" y="287" font-size="10.5" fill="${t.fgMuted}">quantity &lt;= 0  or  exceeds vehicle capacity</text>
   </g>
 
-  <!-- Vertical Pane Divider -->
-  <line x1="580" y1="120" x2="580" y2="520" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 3"/>
-
-  <!-- Right Column: TUI Scene Still -->
-  <g transform="translate(0, 0)">
-    <!-- TUI Box background container -->
-    <rect x="605" y="150" width="545" height="330" rx="6" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
-    ${tuiHeader}
-    ${tuiLines}
-  </g>
-
-  <!-- Bottom Divider Line -->
-  <line x1="50" y1="535" x2="${W - 50}" y2="535" stroke="${t.border}" stroke-width="1"/>
-
-  <!-- Second Prompt: Git Remote -->
-  <g>
-    ${repoPrompt}
+  <!-- Trigger Commit state -->
+  <g class="flow-ok">
+    <rect x="636" y="308" width="400" height="44" rx="7" fill="${t.accentMintDim}" stroke="${t.accentMint}" stroke-width="1.2"/>
+    <text x="652" y="327" font-size="11" font-weight="700" fill="${t.accentMint}">TRIGGER: VALID  →  COMMIT</text>
+    <text x="652" y="343" font-size="10.5" fill="${t.fgMuted}">constraints satisfied · ACID write persisted</text>
   </g>
 </svg>`;
 }

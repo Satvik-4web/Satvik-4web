@@ -1,127 +1,101 @@
-import { renderTerminalDefs, renderPaneChrome, renderPrompt } from './shared.mjs';
-import { createTerminalLine } from '../scripts/text-to-path.mjs';
+import {
+  renderTerminalDefs,
+  renderBaseStyles,
+  renderPaneChrome,
+  renderPrompt,
+  renderTagRow
+} from './shared.mjs';
 
-export function renderCardStudentManagementSvg(theme, config) {
+export function renderCardStudentManagementSvg(theme) {
   const t = theme;
-  const W = 1200;
-  const H = 640;
+  const W = 1100;
+  const H = 440;
 
-  // Description & Readme summary lines
-  const summaryLines = [
-    [ { text: '# Student Management System — Multi-Tier RBAC', fill: t.accentMint, font: 'bold' } ],
-    [ { text: 'Decoupled role-based institutional administration platform.', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'KEY CAPABILITIES:', fill: t.accentAmber, font: 'bold' } ],
-    [ { text: '• 5 institutional tiers: Admin, Principal, HOD, Faculty, Student', fill: t.fg } ],
-    [ { text: '• Controller middleware enforcing per-route RBAC gates', fill: t.fg } ],
-    [ { text: '• Sanctum bearer token auth with instant revocation on pwd reset', fill: t.fg } ],
-    [ { text: '• Full student records CRUD API & verified Postman test suites', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'TECH STACK:', fill: t.accentAmber, font: 'bold' } ],
-    [
-      { text: '[Laravel] ', fill: t.accentMint },
-      { text: '[PHP] ', fill: t.accentPeriwinkle },
-      { text: '[SQLite] ', fill: t.fg },
-      { text: '[Sanctum Auth]', fill: t.accentAmber }
-    ],
-    [
-      { text: '[Next.js 14] ', fill: t.accentMint },
-      { text: '[React] ', fill: t.accentPeriwinkle },
-      { text: '[TypeScript] ', fill: t.fg },
-      { text: '[Tailwind CSS]', fill: t.fgMuted }
-    ]
+  const tags = [
+    { label: 'Laravel',    fg: t.accentMint,       bg: t.accentMintDim,       border: t.accentMint },
+    { label: 'PHP',        fg: t.accentPeriwinkle, bg: t.accentPeriwinkleDim, border: t.accentPeriwinkle },
+    { label: 'SQLite',     fg: t.fgMuted,          bg: t.surfaceElevated,     border: t.border },
+    { label: 'Next.js',    fg: t.accentMint,       bg: t.accentMintDim,       border: t.border },
+    { label: 'TypeScript', fg: t.accentPeriwinkle, bg: t.accentPeriwinkleDim, border: t.border },
+    { label: 'Tailwind',   fg: t.fgMuted,          bg: t.surfaceElevated,     border: t.border }
   ];
 
-  const summarySvg = summaryLines.map((line, idx) => {
-    if (line.length === 1 && line[0].text === '') return '';
-    const rendered = createTerminalLine(line, {
-      x: 50,
-      y: 185 + idx * 24,
-      fontSize: 13
-    });
-    return rendered.svg;
-  }).join('\n');
+  const roles = ['ADMIN', 'PRINCIPAL', 'HOD', 'FACULTY', 'STUDENT'];
+  const activeIdx = 3; // Faculty highlighted conceptually
 
-  // Secondary command prompt for Repo URL
-  const repoPrompt = renderPrompt(50, 570, theme, 'git remote get-url origin # github.com/Satvik-4web/laravelapp', false);
-
-  // TUI Scene Still: 5-Role RBAC Dispatcher
-  const tuiHeader = createTerminalLine([
-    { text: '┌── TUI RBAC DISPATCHER: SANCTUM AUTH ─────┐', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 185, fontSize: 13 }).svg;
-
-  const tuiRoles = [
-    [ { text: '│ [01] ADMIN     │ token ····> ✗ 403 (locked)│', fill: t.fgMuted } ],
-    [ { text: '│ [02] PRINCIPAL │ token ····> ✗ 403 (locked)│', fill: t.fgMuted } ],
-    [ { text: '│ [03] HOD       │ token ····> ✗ 403 (locked)│', fill: t.fgMuted } ],
-    [ { text: '│ [04] FACULTY   │ token ====> ✓ 200 GRANTED │', fill: t.accentMint, font: 'bold' } ],
-    [ { text: '│ [05] STUDENT   │ token ····> ✗ 403 (locked)│', fill: t.fgMuted } ]
-  ].map((l, i) => createTerminalLine(l, { x: 620, y: 215 + i * 26, fontSize: 13 }).svg).join('\n');
-
-  const tuiMiddleware = createTerminalLine([
-    { text: '├── MIDDLEWARE & SESSION INTEGRITY ─────────┤', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 350, fontSize: 13 }).svg;
-
-  const tuiStatusRow1 = createTerminalLine([
-    { text: '│ Active Bearer:  ', fill: t.fg },
-    { text: '1|sanctum_token_fac_9921', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 380, fontSize: 13 }).svg;
-
-  const tuiStatusRow2 = createTerminalLine([
-    { text: '│ Gate Enforced:  ', fill: t.fg },
-    { text: 'RoleMiddleware::class [PASS]', fill: t.accentMint, font: 'bold' }
-  ], { x: 620, y: 405, fontSize: 13 }).svg;
-
-  const tuiStatusRow3 = createTerminalLine([
-    { text: '│ Revoke Trigger: ', fill: t.fg },
-    { text: 'Password reset -> tokens:revoke', fill: t.accentAmber }
-  ], { x: 620, y: 430, fontSize: 13 }).svg;
-
-  const tuiFooter = createTerminalLine([
-    { text: '└── POSTMAN SUITE: ALL CONTRACTS PASSING ───┘', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 455, fontSize: 13 }).svg;
+  const roleRows = roles.map((role, i) => {
+    const y = 166 + i * 38;
+    const isMatch = i === activeIdx;
+    return `
+      <g>
+        <line x1="696" y1="252" x2="778" y2="${y + 14}" stroke="${isMatch ? t.accentMint : t.border}" stroke-width="${isMatch ? '1.6' : '1'}" stroke-dasharray="${isMatch ? 'none' : '3 3'}"/>
+        <rect x="778" y="${y}" width="256" height="28" rx="6" fill="${isMatch ? t.accentMintDim : t.surfaceElevated}" stroke="${isMatch ? t.accentMint : t.border}" stroke-width="${isMatch ? '1.3' : '1'}"/>
+        <text x="794" y="${y + 18}" font-size="11.5" font-weight="700" fill="${isMatch ? t.accentMint : t.fgMuted}">0${i + 1}  ${role}</text>
+        <text x="1020" y="${y + 18}" font-size="10.5" font-weight="700" fill="${isMatch ? t.accentMint : t.fgSubtle}" text-anchor="end">${isMatch ? '✓ 200 OK' : '✗ 403'}</text>
+      </g>
+    `;
+  }).join('');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Terminal project card for Student Management System: 5-role Laravel Sanctum authentication architecture">
-  <title>Student Management System — Terminal Card</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Student Management System project card: Laravel REST API and Next.js frontend with Sanctum auth and 5-role RBAC. Conceptual animated illustration.">
+  <title>Student Management System — 5-Role RBAC</title>
+  <desc>Laravel REST API + Next.js frontend with Sanctum bearer-token auth, 5 roles (Admin, Principal, HOD, Faculty, Student), backend middleware, password-change token revocation, student CRUD API, and Postman collection.</desc>
   <defs>
     ${renderTerminalDefs(theme)}
   </defs>
+  ${renderBaseStyles(theme)}
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .pkt { animation: travel 4.2s ease-in-out infinite; }
+    }
+    @keyframes travel {
+      0%   { opacity: 0; transform: translate(0px, 0px); }
+      15%  { opacity: 1; }
+      85%  { opacity: 1; transform: translate(82px, 42px); }
+      100% { opacity: 0; transform: translate(82px, 42px); }
+    }
+  </style>
 
-  ${renderPaneChrome(W, H, theme, { title: '~/projects/student-management', status: '[RBAC ACTIVE]' })}
+  ${renderPaneChrome(W, H, theme, {
+    title: '~/projects/laravelapp',
+    status: 'BUILT',
+    statusColor: t.accentPeriwinkle,
+    statusBg: t.accentPeriwinkleDim,
+    statusBorder: t.accentPeriwinkle
+  })}
 
-  <!-- Command Prompt -->
-  <g transform="translate(0, 0)">
-    ${renderPrompt(50, 85, theme, 'cat student-management/README.md')}
+  ${renderPrompt(42, 76, theme, 'cat laravelapp/README.md', { pathLabel: '~/projects', fontSize: 14, cursor: false })}
+
+  <text x="42" y="128" font-size="24" font-weight="700" fill="${t.fg}">Student Management System</text>
+  <text x="42" y="156" font-size="13.5" fill="${t.accentPeriwinkle}" font-weight="600">Laravel REST API  +  Next.js frontend</text>
+
+  <g font-size="13" fill="${t.fgMuted}">
+    <text x="42" y="196"><tspan fill="${t.accentMint}">▸</tspan> Sanctum bearer-token auth with middleware guards</text>
+    <text x="42" y="222"><tspan fill="${t.accentMint}">▸</tspan> 5 role dashboards: Admin, Principal, HOD, Faculty, Student</text>
+    <text x="42" y="248"><tspan fill="${t.accentMint}">▸</tspan> Change-password flow revokes active bearer tokens</text>
+    <text x="42" y="274"><tspan fill="${t.accentMint}">▸</tspan> Full student CRUD API + included Postman collection</text>
   </g>
 
-  <!-- Left Column: README output -->
-  <g>
-    ${summarySvg}
-  </g>
+  ${renderTagRow(42, 330, tags, 8)}
 
-  <!-- Vertical Pane Divider -->
-  <line x1="580" y1="120" x2="580" y2="520" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="596" y1="108" x2="596" y2="372" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
 
-  <!-- Right Column: TUI Scene Still -->
-  <g transform="translate(0, 0)">
-    <!-- TUI Box background container -->
-    <rect x="605" y="150" width="545" height="330" rx="6" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
-    ${tuiHeader}
-    ${tuiRoles}
-    ${tuiMiddleware}
-    ${tuiStatusRow1}
-    ${tuiStatusRow2}
-    ${tuiStatusRow3}
-    ${tuiFooter}
-  </g>
+  <line x1="42" y1="384" x2="${W - 42}" y2="384" stroke="${t.borderSoft}" stroke-width="1"/>
+  ${renderPrompt(42, 414, theme, 'github.com/Satvik-4web/laravelapp', { pathLabel: '~', fontSize: 12.5, cmdColor: t.accentPeriwinkle, cursor: false })}
 
-  <!-- Bottom Divider Line -->
-  <line x1="50" y1="535" x2="${W - 50}" y2="535" stroke="${t.border}" stroke-width="1"/>
+  <!-- Right panel: RBAC Dispatcher illustration -->
+  <rect x="618" y="110" width="438" height="260" rx="10" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
+  <text x="636" y="136" font-size="11" font-weight="700" fill="${t.accentPeriwinkle}">RBAC TOKEN DISPATCHER  ·  ILLUSTRATION</text>
+  <line x1="636" y1="148" x2="1038" y2="148" stroke="${t.borderSoft}" stroke-width="1"/>
 
-  <!-- Second Prompt: Git Remote -->
-  <g>
-    ${repoPrompt}
-  </g>
+  <!-- Login node -->
+  <rect x="634" y="226" width="64" height="52" rx="8" fill="${t.surfaceElevated}" stroke="${t.accentAmber}" stroke-width="1.2"/>
+  <text x="666" y="249" font-size="10.5" font-weight="700" fill="${t.accentAmber}" text-anchor="middle">LOGIN</text>
+  <text x="666" y="264" font-size="9.5" fill="${t.fgMuted}" text-anchor="middle">token</text>
+
+  ${roleRows}
+
+  <!-- Travelling token packet -->
+  <circle cx="696" cy="252" r="4.5" fill="${t.accentMint}" class="pkt"/>
 </svg>`;
 }

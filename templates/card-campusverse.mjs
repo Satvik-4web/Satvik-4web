@@ -1,104 +1,106 @@
-import { renderTerminalDefs, renderPaneChrome, renderPrompt } from './shared.mjs';
-import { createTerminalLine } from '../scripts/text-to-path.mjs';
+import {
+  renderTerminalDefs,
+  renderBaseStyles,
+  renderPaneChrome,
+  renderPrompt,
+  renderTagRow
+} from './shared.mjs';
 
-export function renderCardCampusVerseSvg(theme, config) {
+export function renderCardCampusVerseSvg(theme) {
   const t = theme;
-  const W = 1200;
-  const H = 640;
+  const W = 1100;
+  const H = 440;
 
-  // Description & Readme summary lines
-  const summaryLines = [
-    [ { text: '# CampusVerse — Spatial Indoor Navigation', fill: t.accentMint, font: 'bold' } ],
-    [ { text: 'Augmented reality wayfinding & interactive kiosk architecture.', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'KEY CAPABILITIES:', fill: t.accentAmber, font: 'bold' } ],
-    [ { text: '• Multi-floor indoor campus wayfinding with topological graphs', fill: t.fg } ],
-    [ { text: '• AR visual anchoring with floating waypoint reticles & vectors', fill: t.fg } ],
-    [ { text: '• Seamless kiosk-to-mobile route transfer via synchronized QR', fill: t.fg } ],
-    [ { text: '• A* shortest-path solver computing accessible elevation routes', fill: t.fg } ],
-    [ { text: '', fill: t.fg } ],
-    [ { text: 'TECH STACK:', fill: t.accentAmber, font: 'bold' } ],
-    [
-      { text: '[AR / Spatial] ', fill: t.accentMint },
-      { text: '[A* Graph Engine] ', fill: t.accentPeriwinkle },
-      { text: '[Three.js / WebGL] ', fill: t.accentAmber }
-    ],
-    [
-      { text: '[TypeScript] ', fill: t.fg },
-      { text: '[Tailwind CSS] ', fill: t.accentMint },
-      { text: '[Interactive Kiosk]', fill: t.fgMuted }
-    ]
+  const tags = [
+    { label: 'AR / VR',   fg: t.accentMint,       bg: t.accentMintDim,       border: t.accentMint },
+    { label: 'Web',       fg: t.accentPeriwinkle, bg: t.accentPeriwinkleDim, border: t.accentPeriwinkle },
+    { label: 'JavaScript',fg: t.accentAmber,      bg: t.accentAmberDim,      border: t.border },
+    { label: 'TIET ELC',  fg: t.fgMuted,          bg: t.surfaceElevated,     border: t.border }
   ];
 
-  const summarySvg = summaryLines.map((line, idx) => {
-    if (line.length === 1 && line[0].text === '') return '';
-    const rendered = createTerminalLine(line, {
-      x: 50,
-      y: 185 + idx * 24,
-      fontSize: 13
-    });
-    return rendered.svg;
-  }).join('\n');
-
-  // Secondary command prompt for Repo URL
-  const repoPrompt = renderPrompt(50, 570, theme, 'git remote get-url origin # github.com/Satvik-4web/campus-verse', false);
-
-  // TUI Scene Still: AR Spatial Reticle & Navigation
-  const tuiHeader = createTerminalLine([
-    { text: '┌── TUI KIOSK TERMINAL: SPATIAL WAYFINDING ─┐', fill: t.accentPeriwinkle }
-  ], { x: 620, y: 185, fontSize: 13 }).svg;
-
-  const tuiLines = [
-    [ { text: '│ TARGET: BLOCK-C · ROOM 302 (OS LAB)       │', fill: t.fg, font: 'bold' } ],
-    [ { text: '│ DISTANCE: 68 METERS │ ELEVATION: +1 FLOOR │', fill: t.accentAmber } ],
-    [ { text: '│ ┌────────── AR SPATIAL VIEW ────────────┐ │', fill: t.fgMuted } ],
-    [ { text: '│ │   ▲ [WAYPOINT: STAIRWELL B]           │ │', fill: t.accentMint } ],
-    [ { text: '│ │   │                                   │ │', fill: t.fgMuted } ],
-    [ { text: '│ │  [+] ────> ┌── AR RETICLE ──┐         │ │', fill: t.accentPeriwinkle } ],
-    [ { text: '│ │            │  ● TRACKING   │         │ │', fill: t.accentMint, font: 'bold' } ],
-    [ { text: '│ │            └────────────────┘ ──> [R] │ │', fill: t.accentPeriwinkle } ],
-    [ { text: '│ └───────────────────────────────────────┘ │', fill: t.fgMuted } ],
-    [ { text: '│ KIOSK HANDOFF: QR TOKEN [ACTIVE_SESSION]  │', fill: t.fg } ],
-    [ { text: '│ SOLVER: A* GRAPH MATRIX (68ms LATENCY)    │', fill: t.accentMint } ],
-    [ { text: '└── STATUS: SPATIAL ANCHOR 302 ACQUIRED ────┘', fill: t.accentPeriwinkle } ]
-  ].map((l, i) => createTerminalLine(l, { x: 620, y: 215 + i * 22, fontSize: 12.5 }).svg).join('\n');
-
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Terminal project card for CampusVerse: AR spatial indoor wayfinding and kiosk navigation">
-  <title>CampusVerse — Terminal Card</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="CampusVerse project card: AR/VR interactive digital kiosk and student web platform funded through TIET ELC. Conceptual animated illustration.">
+  <title>CampusVerse — AR/VR Digital Kiosk</title>
+  <desc>AR/VR interactive digital kiosk and student web platform, funded through TIET's Experiential Learning Centre (ELC). Live at campus-verse-puce.vercel.app.</desc>
   <defs>
     ${renderTerminalDefs(theme)}
   </defs>
+  ${renderBaseStyles(theme)}
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .ar-spin { transform-origin: 0px 0px; animation: arSpin 12s linear infinite; }
+      .scan    { animation: scanMove 4.5s ease-in-out infinite alternate; }
+    }
+    @keyframes arSpin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes scanMove {
+      from { transform: translateY(-52px); opacity: 0.35; }
+      to   { transform: translateY(52px); opacity: 0.9; }
+    }
+  </style>
 
-  ${renderPaneChrome(W, H, theme, { title: '~/projects/campus-verse', status: '[AR ENGINE]' })}
+  ${renderPaneChrome(W, H, theme, {
+    title: '~/projects/campus-verse',
+    status: 'LIVE',
+    statusColor: t.accentMint,
+    statusBg: t.accentMintDim,
+    statusBorder: t.accentMint,
+    showLiveDot: true
+  })}
 
-  <!-- Command Prompt -->
-  <g transform="translate(0, 0)">
-    ${renderPrompt(50, 85, theme, 'cat campus-verse/README.md')}
+  ${renderPrompt(42, 76, theme, 'cat campus-verse/README.md', { pathLabel: '~/projects', fontSize: 14, cursor: false })}
+
+  <text x="42" y="128" font-size="24" font-weight="700" fill="${t.fg}">CampusVerse</text>
+  <text x="42" y="156" font-size="13.5" fill="${t.accentMint}" font-weight="600">AR / VR digital kiosk  &amp;  student platform</text>
+
+  <g font-size="13" fill="${t.fgMuted}">
+    <text x="42" y="196"><tspan fill="${t.accentMint}">▸</tspan> Interactive AR / VR digital kiosk experience</text>
+    <text x="42" y="222"><tspan fill="${t.accentMint}">▸</tspan> Companion web platform for students</text>
+    <text x="42" y="248"><tspan fill="${t.accentMint}">▸</tspan> Funded through TIET’s ELC</text>
+    <text x="42" y="274"><tspan fill="${t.accentMint}">▸</tspan> Live web deployment on Vercel</text>
   </g>
 
-  <!-- Left Column: README output -->
-  <g>
-    ${summarySvg}
-  </g>
+  ${renderTagRow(42, 330, tags, 8)}
 
-  <!-- Vertical Pane Divider -->
-  <line x1="580" y1="120" x2="580" y2="520" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="596" y1="108" x2="596" y2="372" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
 
-  <!-- Right Column: TUI Scene Still -->
-  <g transform="translate(0, 0)">
-    <!-- TUI Box background container -->
-    <rect x="605" y="150" width="545" height="330" rx="6" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
-    ${tuiHeader}
-    ${tuiLines}
-  </g>
+  <line x1="42" y1="384" x2="${W - 42}" y2="384" stroke="${t.borderSoft}" stroke-width="1"/>
+  ${renderPrompt(42, 414, theme, 'open https://campus-verse-puce.vercel.app', { pathLabel: '~', fontSize: 12.5, cmdColor: t.accentMint, cursor: false })}
 
-  <!-- Bottom Divider Line -->
-  <line x1="50" y1="535" x2="${W - 50}" y2="535" stroke="${t.border}" stroke-width="1"/>
+  <!-- Right panel: Isometric wireframe AR kiosk illustration -->
+  <rect x="618" y="110" width="438" height="260" rx="10" fill="${t.surfaceSubtle}" stroke="${t.border}" stroke-width="1"/>
+  <text x="636" y="136" font-size="11" font-weight="700" fill="${t.accentPeriwinkle}">AR KIOSK FRAME  ·  ILLUSTRATION</text>
+  <line x1="636" y1="148" x2="1038" y2="148" stroke="${t.borderSoft}" stroke-width="1"/>
 
-  <!-- Second Prompt: Git Remote -->
-  <g>
-    ${repoPrompt}
+  <!-- Centered wireframe scene -->
+  <g transform="translate(837, 255)">
+    <!-- Isometric kiosk base -->
+    <polygon points="0,78 96,42 0,6 -96,42" fill="none" stroke="${t.border}" stroke-width="1.2"/>
+    <polygon points="0,78 96,42 96,52 0,88" fill="none" stroke="${t.border}" stroke-width="1"/>
+    <polygon points="0,78 -96,42 -96,52 0,88" fill="none" stroke="${t.border}" stroke-width="1"/>
+
+    <!-- Rotating AR diamond frame -->
+    <g class="ar-spin">
+      <polygon points="0,-58 58,0 0,58 -58,0" fill="none" stroke="${t.accentPeriwinkle}" stroke-width="1.4" stroke-dasharray="6 4"/>
+      <circle cx="0" cy="-58" r="3" fill="${t.accentMint}"/>
+      <circle cx="58" cy="0" r="3" fill="${t.accentAmber}"/>
+      <circle cx="0" cy="58" r="3" fill="${t.accentMint}"/>
+      <circle cx="-58" cy="0" r="3" fill="${t.accentPeriwinkle}"/>
+    </g>
+
+    <!-- Corner reticle brackets -->
+    <path d="M-74,-52 L-74,-66 L-60,-66 M60,-66 L74,-66 L74,-52 M74,52 L74,66 L60,66 M-60,66 L-74,66 L-74,52" fill="none" stroke="${t.accentMint}" stroke-width="1.6"/>
+
+    <!-- Inner wireframe prism -->
+    <polygon points="0,-32 30,-15 30,15 0,32 -30,15 -30,-15" fill="${t.accentPeriwinkleDim}" stroke="${t.accentPeriwinkle}" stroke-width="1.3"/>
+    <line x1="0" y1="-32" x2="0" y2="32" stroke="${t.accentPeriwinkle}" stroke-width="0.9" opacity="0.7"/>
+    <line x1="-30" y1="-15" x2="30" y2="15" stroke="${t.accentPeriwinkle}" stroke-width="0.9" opacity="0.5"/>
+    <line x1="30" y1="-15" x2="-30" y2="15" stroke="${t.accentPeriwinkle}" stroke-width="0.9" opacity="0.5"/>
+
+    <!-- Sweeping scanline -->
+    <line x1="-70" y1="0" x2="70" y2="0" stroke="${t.accentMint}" stroke-width="1.4" class="scan"/>
   </g>
 </svg>`;
 }

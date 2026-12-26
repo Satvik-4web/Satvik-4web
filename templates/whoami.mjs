@@ -1,162 +1,181 @@
-import { renderTerminalDefs, renderPaneChrome, renderPrompt } from './shared.mjs';
-import { createTerminalLine, createTextPath } from '../scripts/text-to-path.mjs';
+import {
+  renderTerminalDefs,
+  renderBaseStyles,
+  renderPaneChrome,
+  renderPrompt,
+  renderTmuxBar
+} from './shared.mjs';
 
-export function renderWhoamiSvg(theme, config) {
+const PIXEL_LETTERS = {
+  S: [
+    '01111',
+    '10000',
+    '01110',
+    '00001',
+    '11110'
+  ],
+  A: [
+    '01110',
+    '10001',
+    '11111',
+    '10001',
+    '10001'
+  ],
+  T: [
+    '11111',
+    '00100',
+    '00100',
+    '00100',
+    '00100'
+  ],
+  V: [
+    '10001',
+    '10001',
+    '10001',
+    '01010',
+    '00100'
+  ],
+  I: [
+    '11111',
+    '00100',
+    '00100',
+    '00100',
+    '11111'
+  ],
+  K: [
+    '10001',
+    '10010',
+    '11100',
+    '10010',
+    '10001'
+  ]
+};
+
+function renderPixelWordmark(word, startX, startY, cell = 11, gap = 2, letterGap = 14) {
+  const rects = [];
+  let cursorX = startX;
+  for (const ch of word) {
+    const grid = PIXEL_LETTERS[ch];
+    if (!grid) continue;
+    for (let r = 0; r < grid.length; r++) {
+      for (let c = 0; c < grid[r].length; c++) {
+        if (grid[r][c] === '1') {
+          const rx = cursorX + c * (cell + gap);
+          const ry = startY + r * (cell + gap);
+          rects.push(`<rect x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="2.5"/>`);
+        }
+      }
+    }
+    cursorX += grid[0].length * (cell + gap) + letterGap;
+  }
+  return rects.join('');
+}
+
+export function renderWhoamiSvg(theme) {
   const t = theme;
-  const W = 1600;
-  const H = 760;
+  const W = 1100;
+  const H = 490;
 
-  // ASCII Banner lines for SATVIK
-  const bannerLines = [
-    ' ███████╗ █████╗ ████████╗██╗   ██╗██╗██╗  ██╗',
-    ' ██╔════╝██╔══██╗╚══██╔══╝██║   ██║██║██║ ██╔╝',
-    ' ███████╗███████║   ██║   ██║   ██║██║█████╔╝ ',
-    ' ╚════██║██╔══██║   ██║   ╚██╗ ██╔╝██║██╔═██╗',
-    ' ███████║██║  ██║   ██║    ╚████╔╝ ██║██║  ██╗',
-    ' ╚══════╝╚═╝  ╚═╝   ╚═╝     ╚═══╝  ╚═╝╚═╝  ╚═╝'
+  const wordmark = renderPixelWordmark('SATVIK', 48, 128, 11, 2, 13);
+
+  const infoRows = [
+    { k: 'name',     v: 'Satvik (Satvik-4web)',                 vc: t.fg,               bold: true },
+    { k: 'uni',      v: 'Thapar Institute (TIET), Patiala',     vc: t.fg },
+    { k: 'degree',   v: 'Computer Engineering · 2028',          vc: t.accentAmber },
+    { k: 'role',     v: 'Co-founder &amp; CTO · dev agency',    vc: t.fg },
+    { k: 'building', v: 'full-stack products &amp; AI tools',   vc: t.fg },
+    { k: 'learning', v: 'LLM APIs · RAG · vector search',       vc: t.accentPeriwinkle },
+    { k: 'motto',    v: 'BUILD → BREAK → LEARN → REBUILD',      vc: t.accentMint,       bold: true }
   ];
 
-  const bannerSvg = bannerLines.map((line, idx) => {
-    const p = createTextPath(line, {
-      font: 'bold',
-      fontSize: 22,
-      x: 70,
-      y: 190 + idx * 26,
-      fill: 'url(#termGradient)'
-    });
-    return p.svg;
-  }).join('\n');
+  const rowsSvg = infoRows.map((row, idx) => {
+    const y = 178 + idx * 31;
+    const delay = (idx * 0.08).toFixed(2);
+    return `
+      <g class="row-in" style="animation-delay:${delay}s">
+        <text x="560" y="${y}" font-size="14" font-weight="700" fill="${t.accentMint}">${row.k}</text>
+        <text x="646" y="${y}" font-size="14" fill="${t.fgSubtle}">│</text>
+        <text x="664" y="${y}" font-size="14" font-weight="${row.bold ? '700' : '500'}" fill="${row.vc}">${row.v}</text>
+      </g>
+    `;
+  }).join('');
 
-  // Left side extra specs
-  const leftSpecs = [
-    [ { text: 'OS: ', fill: t.accentMint, font: 'bold' }, { text: 'Satvik OS (x86_64 Linux)', fill: t.fg } ],
-    [ { text: 'Host: ', fill: t.accentMint, font: 'bold' }, { text: 'Thapar Institute (TIET), Patiala', fill: t.fg } ],
-    [ { text: 'Kernel: ', fill: t.accentMint, font: 'bold' }, { text: '6.8.0-tiet-generic', fill: t.fgMuted } ],
-    [ { text: 'Uptime: ', fill: t.accentMint, font: 'bold' }, { text: 'Since Aug 2024 (Class of 2028)', fill: t.fg } ],
-    [ { text: 'Shell: ', fill: t.accentMint, font: 'bold' }, { text: 'zsh 5.9 + tmux 3.4', fill: t.accentPeriwinkle } ],
-    [ { text: 'WM / DE: ', fill: t.accentMint, font: 'bold' }, { text: 'Hyprland (tiling rice)', fill: t.fgMuted } ],
-    [ { text: 'Terminal: ', fill: t.accentMint, font: 'bold' }, { text: 'Alacritty / JetBrains Mono', fill: t.fgMuted } ]
-  ].map((line, idx) => {
-    return createTerminalLine(line, { x: 70, y: 390 + idx * 24, fontSize: 13 }).svg;
-  }).join('\n');
-
-  // Right side neofetch block lines
-  const neofetchLines = [
-    [ { text: 'satvik', fill: t.accentMint, font: 'bold' }, { text: '@', fill: t.fgMuted }, { text: 'tiet-ce', fill: t.accentPeriwinkle, font: 'bold' } ],
-    [ { text: '----------------------------------------', fill: t.border } ],
-    [ { text: 'name     ', fill: t.accentMint, font: 'bold' }, { text: 'Satvik (Satvik-4web)', fill: t.fg } ],
-    [ { text: 'uni      ', fill: t.accentMint, font: 'bold' }, { text: 'Thapar Institute (TIET), Patiala', fill: t.fg } ],
-    [ { text: 'degree   ', fill: t.accentMint, font: 'bold' }, { text: 'Computer Engineering, 2028', fill: t.accentAmber } ],
-    [ { text: 'role     ', fill: t.accentMint, font: 'bold' }, { text: 'Co-founder & CTO, Dev Agency', fill: t.fg } ],
-    [ { text: 'building ', fill: t.accentMint, font: 'bold' }, { text: 'Full-stack resilient web products', fill: t.fg } ],
-    [ { text: 'learning ', fill: t.accentMint, font: 'bold' }, { text: 'LLM APIs, RAG, vector search', fill: t.accentPeriwinkle } ],
-    [ { text: 'stack    ', fill: t.accentMint, font: 'bold' }, { text: 'Next.js, TypeScript, Supabase, Python', fill: t.fgMuted } ],
-    [ { text: 'motto    ', fill: t.accentMint, font: 'bold' }, { text: 'BUILD → BREAK → LEARN → REBUILD', fill: t.accentAmber, font: 'bold' } ]
+  const palette = [
+    t.bg, t.border, t.accentMint, t.accentPeriwinkle,
+    t.accentAmber, t.accentRose, t.fgMuted, t.fg
   ];
-
-  const rightLinesSvg = neofetchLines.map((line, idx) => {
-    const rendered = createTerminalLine(line, { x: 800, y: 190 + idx * 30, fontSize: 14.5 });
-    return `<g class="type-line" style="animation-delay: ${0.15 + idx * 0.18}s;">${rendered.svg}</g>`;
-  }).join('\n');
-
-  // Neofetch 8 Color Blocks
-  const swatches = [
-    t.bg, t.surfaceSubtle, t.accentMint, t.accentAmber,
-    t.accentRose, t.accentPeriwinkle, t.fgMuted, t.fg
-  ];
-  const swatchSvg = swatches.map((c, i) => `
-    <rect x="${800 + i * 44}" y="525" width="36" height="18" rx="3" fill="${c}" stroke="${t.border}" stroke-width="0.75"/>
+  const swatches = palette.map((c, i) => `
+    <rect x="${560 + i * 38}" y="400" width="28" height="14" rx="3" fill="${c}" stroke="${t.border}" stroke-width="0.8"/>
   `).join('');
 
-  // Tmux Status Bar components
-  const tmuxLeft = createTerminalLine([
-    { text: ' [0] satvik-4web ', fill: t.bg, font: 'bold' }
-  ], { x: 20, y: 738, fontSize: 12.5 });
-
-  const tmuxCenter = createTerminalLine([
-    { text: ' 1:whoami* ', fill: t.accentMint, font: 'bold' },
-    { text: ' 2:projects ', fill: t.fgMuted },
-    { text: ' 3:system ', fill: t.fgMuted },
-    { text: ' 4:log ', fill: t.fgMuted }
-  ], { x: 680, y: 738, fontSize: 12.5 });
-
-  const tmuxRight = createTerminalLine([
-    { text: 'TIET · Patiala · 2028 ', fill: t.accentPeriwinkle, font: 'bold' },
-    { text: '[24.04 LTS]', fill: t.fgMuted }
-  ], { x: 1360, y: 738, fontSize: 12 });
-
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Terminal session: whoami, a neofetch-style summary of Satvik">
-  <title>Satvik Terminal — whoami</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Terminal session hero: whoami, neofetch-style summary of Satvik — Computer Engineering student at TIET (2028), co-founder and CTO of a dev agency.">
+  <title>Satvik-4web — whoami</title>
+  <desc>Satvik (Satvik-4web) | Computer Engineering, TIET Patiala, Class of 2028 | Co-founder &amp; CTO, dev agency | Building full-stack products &amp; AI tools | BUILD → BREAK → LEARN → REBUILD</desc>
   <defs>
     ${renderTerminalDefs(theme)}
   </defs>
-
+  ${renderBaseStyles(theme)}
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      .type-line {
-        animation: typeReveal 16s ease-in-out infinite both;
-      }
-      .active-border-glow {
-        animation: pulseGlow ${config.motion.glowPulse} ease-in-out infinite alternate;
-      }
+      .row-in { animation: subtleFade 0.6s ease-out both; }
+      .wm-sheen { animation: sheen 7s ease-in-out infinite; }
     }
-    @keyframes typeReveal {
-      0%   { opacity: 0; transform: translateX(-4px); }
-      3%   { opacity: 1; transform: translateX(0); }
-      85%  { opacity: 1; transform: translateX(0); }
-      92%  { opacity: 0; }
-      100% { opacity: 0; }
+    @keyframes subtleFade {
+      from { opacity: 0.45; transform: translateX(-4px); }
+      to   { opacity: 1; transform: translateX(0); }
     }
-    @keyframes pulseGlow {
-      0%   { stroke-opacity: 0.3; }
-      100% { stroke-opacity: 0.8; }
+    @keyframes sheen {
+      0%, 100% { opacity: 0.92; }
+      50%      { opacity: 1; }
     }
   </style>
 
-  ${renderPaneChrome(W, H, theme, { title: '~/whoami [session: main]', status: '[tmux: 1:whoami*]' })}
+  ${renderPaneChrome(W, H, theme, {
+    title: '~/whoami  —  satvik@tiet',
+    status: 'session active',
+    statusColor: t.accentMint,
+    statusBg: t.accentMintDim,
+    statusBorder: t.accentMint,
+    showLiveDot: true
+  })}
 
-  <!-- Top Prompt -->
-  <g transform="translate(0, 0)">
-    ${renderPrompt(70, 95, theme, 'whoami')}
+  <!-- Prompt -->
+  ${renderPrompt(44, 80, theme, 'whoami --pretty', { fontSize: 15, cursor: true })}
+
+  <!-- Subtle pane divider -->
+  <line x1="528" y1="114" x2="528" y2="424" stroke="${t.border}" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Left panel: crisp geometric wordmark + metadata -->
+  <g fill="url(#wordmarkGrad)" class="wm-sheen">
+    ${wordmark}
+  </g>
+  <text x="48" y="232" font-size="13.5" font-weight="600" fill="${t.fgMuted}">full-stack products  ·  moving into AI engineering</text>
+
+  <!-- Subtle divider -->
+  <line x1="48" y1="262" x2="486" y2="262" stroke="${t.border}" stroke-width="1"/>
+
+  <!-- Mini system specs -->
+  <g font-size="12.5">
+    <text x="48" y="294"><tspan fill="${t.accentPeriwinkle}" font-weight="700">host</tspan><tspan fill="${t.fgSubtle}">    </tspan><tspan fill="${t.fg}">Thapar Institute (TIET), Patiala</tspan></text>
+    <text x="48" y="320"><tspan fill="${t.accentPeriwinkle}" font-weight="700">class</tspan><tspan fill="${t.fgSubtle}">   </tspan><tspan fill="${t.fg}">B.E. Computer Engineering · 2028</tspan></text>
+    <text x="48" y="346"><tspan fill="${t.accentPeriwinkle}" font-weight="700">shell</tspan><tspan fill="${t.fgSubtle}">   </tspan><tspan fill="${t.fg}">tmux 3.4 · custom theme</tspan></text>
+    <text x="48" y="372"><tspan fill="${t.accentPeriwinkle}" font-weight="700">github</tspan><tspan fill="${t.fgSubtle}">  </tspan><tspan fill="${t.accentMint}">github.com/Satvik-4web</tspan></text>
   </g>
 
-  <!-- Left Column: Wordmark & Machine Info -->
-  <g>
-    <!-- ASCII Figlet Wordmark -->
-    ${bannerSvg}
+  <!-- Right panel: neofetch block -->
+  <text x="560" y="136" font-size="15" font-weight="700">
+    <tspan fill="${t.accentMint}">satvik</tspan><tspan fill="${t.fgSubtle}">@</tspan><tspan fill="${t.accentPeriwinkle}">tiet</tspan>
+  </text>
+  <line x1="560" y1="150" x2="1044" y2="150" stroke="${t.border}" stroke-width="1"/>
 
-    <!-- Divider Line -->
-    <line x1="70" y1="365" x2="720" y2="365" stroke="${t.border}" stroke-width="1" stroke-dasharray="4 4"/>
+  ${rowsSvg}
 
-    <!-- Left System Specs -->
-    ${leftSpecs}
-  </g>
+  <!-- Color swatches -->
+  <g>${swatches}</g>
+  <text x="880" y="411" font-size="10.5" fill="${t.fgSubtle}">palette · ${t.name}</text>
 
-  <!-- Vertical Pane Splitter -->
-  <line x1="760" y1="130" x2="760" y2="680" stroke="${t.border}" stroke-width="1"/>
-
-  <!-- Right Column: Neofetch Specs Block -->
-  <g>
-    ${rightLinesSvg}
-    <!-- Color Palette Row -->
-    ${swatchSvg}
-  </g>
-
-  <!-- Tmux Bottom Status Bar -->
-  <g transform="translate(0, 712)">
-    <rect x="0" y="0" width="${W}" height="48" rx="0" fill="${t.statusBarBg}"/>
-    <line x1="0" y1="0" x2="${W}" y2="0" stroke="${t.border}" stroke-width="1"/>
-    
-    <!-- Left badge -->
-    <rect x="15" y="10" width="135" height="28" rx="3" fill="${t.accentMint}"/>
-    ${tmuxLeft.svg}
-
-    <!-- Center Window Tabs -->
-    ${tmuxCenter.svg}
-
-    <!-- Right Status Info -->
-    ${tmuxRight.svg}
-  </g>
+  <!-- Tmux bottom status bar -->
+  ${renderTmuxBar(W, H, theme, 1, 'TIET · Patiala · 2028')}
 </svg>`;
 }

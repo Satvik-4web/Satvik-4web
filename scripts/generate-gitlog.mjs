@@ -3,7 +3,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { renderGitlogSvg, DEFAULT_COMMITS } from '../templates/gitlog.mjs';
+import { renderGitlogSvg } from '../templates/gitlog.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,7 +12,6 @@ const assetsDir = path.join(rootDir, 'assets');
 
 const USERNAME = 'Satvik-4web';
 
-// Resolve GitHub token
 let token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
 if (!token) {
   try {
@@ -31,58 +30,83 @@ if (token) {
 }
 
 function formatRelativeTime(isoDateStr) {
-  if (!isoDateStr) return 'RECENT';
+  if (!isoDateStr) return 'recent';
   const now = new Date();
   const date = new Date(isoDateStr);
   const diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
   if (diffDays <= 0) return 'today';
-  if (diffDays === 1) return 'yesterday';
-  if (diffDays < 7) return `${diffDays} days ago`;
+  if (diffDays === 1) return '1d ago';
+  if (diffDays < 7) return `${diffDays}d ago`;
   const diffWeeks = Math.floor(diffDays / 7);
-  if (diffWeeks < 4) return `${diffWeeks} week${diffWeeks > 1 ? 's' : ''} ago`;
+  if (diffWeeks < 5) return `${diffWeeks}w ago`;
   const diffMonths = Math.floor(diffDays / 30);
-  return `${diffMonths} mo ago`;
+  return `${diffMonths}mo ago`;
 }
 
-async function fetchGitLogCommits() {
-  console.log(`[git log] Querying GitHub Events for ${USERNAME}...`);
-  const eventsRes = await fetch(`https://api.github.com/users/${USERNAME}/events?per_page=100`, { headers });
-  if (!eventsRes.ok) {
-    throw new Error(`Events API error: ${eventsRes.status} ${eventsRes.statusText}`);
-  }
-  const events = await eventsRes.json();
-  if (!Array.isArray(events)) {
-    throw new Error('Events response is not an array');
-  }
+function sanitizeMessage(raw) {
+  if (!raw) return 'update';
+  const firstLine = String(raw).split('\n')[0].trim();
+  if (!firstLine) return 'update';
+  // Hide automated noise messages like refresh telemetry? Keep real work commits first
+  return firstLine.replace(/\s+/g, ' ').slice(0, 60);
+}
 
-  const extracted = [];
-  const graphSymbols = ['*   ', '|\\  ', '| * ', '* | ', '|/  ', '*   ', '*   ', '*   '];
-  const graphColors = ['accentMint', 'accentPeriwinkle', 'accentPeriwinkle', 'accentAmber', 'accentAmber', 'accentMint', 'accentMint', 'accentMint'];
+async function fetchRecentCommits() {
+  console.log(`[gitlog] Querying public repos for ${USERNAME}...`);
+  const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=20&sort=pushed&type=public`, { headers });
+  if (!reposRes.ok) throw new Error(`Repos API error: ${reposRes.status}`);
+  const repos = await reposRes.json();
 
-  for (const ev of events) {
-    if (ev.type === 'PushEvent' && ev.payload?.commits) {
-      const relTime = formatRelativeTime(ev.created_at);
-      const branch = (ev.payload.ref || '').replace('refs/heads/', '');
-      for (const c of ev.payload.commits) {
-        const idx = extracted.length;
-        if (idx >= 8) break;
-        extracted.push({
-          graph: graphSymbols[idx] || '*   ',
-          graphColor: graphColors[idx] || 'accentMint',
-          hash: (c.sha || 'abcdef1').slice(0, 7),
-          decorations: idx === 0 ? `(HEAD -> ${branch || 'master'}, origin/${branch || 'master'})` : '',
-          message: (c.message || 'update repository').split('\n')[0].slice(0, 56),
-          time: relTime
+  const targets = repos
+    .filter(r => !r.fork && !r.private && r.name !== USERNAME)
+    .slice(0, 8);
+
+  const collected = [];
+  for (const repo of targets) {
+    try {
+      const cRes = await fetch(`https://api.github.com/repos/${USERNAME}/${repo.name}/commits?per_page=4`, { headers });
+      if (!cRes.ok) continue;
+      const list = await cRes.json();
+      if (!Array.isArray(list)) continue;
+      for (const item of list) {
+        const msg = sanitizeMessage(item.commit?.message);
+        const date = item.commit?.author?.date || item.commit?.committer?.date;
+        if (!date) continue;
+        collected.push({
+          date: new Date(date).getTime(),
+          hash: (item.sha || '').slice(0, 7),
+          repo: repo.name,
+          message: msg,
+          time: formatRelativeTime(date)
         });
       }
+    } catch {
+      // skip repo on transient error
     }
-    if (extracted.length >= 8) break;
   }
 
-  if (extracted.length === 0) {
-    return DEFAULT_COMMITS;
+  collected.sort((a, b) => b.date - a.date);
+
+  const seenRepos = new Map();
+  const diverse = [];
+  // Prefer variety across repos (max 2 per repo)
+  for (const c of collected) {
+    const count = seenRepos.get(c.repo) || 0;
+    if (count < 2) {
+      diverse.push(c);
+      seenRepos.set(c.repo, count + 1);
+    }
+    if (diverse.length >= 8) break;
   }
-  return extracted;
+
+  const finalList = diverse.length >= 5 ? diverse : collected.slice(0, 8);
+  const colors = ['accentMint', 'accentPeriwinkle', 'accentAmber', 'accentMint', 'accentPeriwinkle', 'accentRose', 'accentMint', 'accentAmber'];
+
+  return finalList.map((c, i) => ({
+    ...c,
+    graph: i === 0 ? '* ' : '| ',
+    graphColor: colors[i % colors.length]
+  }));
 }
 
 async function main() {
@@ -90,33 +114,31 @@ async function main() {
   const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
   const { themes } = config;
 
-  let commits = DEFAULT_COMMITS;
+  let commits = [];
   try {
-    commits = await fetchGitLogCommits();
-    console.log(`[git log] Found ${commits.length} commits.`);
+    commits = await fetchRecentCommits();
+    console.log(`[gitlog] Loaded ${commits.length} real commits.`);
   } catch (err) {
-    console.warn('[git log] Warning: Failed to fetch live events, using fallback:', err.message);
+    console.warn('[gitlog] API failed, preserving existing SVGs:', err.message);
+    if (fs.existsSync(path.join(assetsDir, 'gitlog-dark.svg'))) return;
+  }
+
+  if (commits.length === 0 && fs.existsSync(path.join(assetsDir, 'gitlog-dark.svg'))) {
+    console.log('[gitlog] No commits fetched, preserving existing SVGs.');
+    return;
   }
 
   fs.mkdirSync(assetsDir, { recursive: true });
-
   const darkSvg = renderGitlogSvg(themes.dark, config, commits);
   const lightSvg = renderGitlogSvg(themes.light, config, commits);
 
-  const darkPath = path.join(assetsDir, 'gitlog-dark.svg');
-  const lightPath = path.join(assetsDir, 'gitlog-light.svg');
-  const defaultPath = path.join(assetsDir, 'gitlog.svg');
-
-  fs.writeFileSync(darkPath, darkSvg, 'utf8');
-  fs.writeFileSync(lightPath, lightSvg, 'utf8');
-  fs.writeFileSync(defaultPath, darkSvg, 'utf8');
-
-  console.log(`✓ Generated ${path.relative(rootDir, darkPath)}`);
-  console.log(`✓ Generated ${path.relative(rootDir, lightPath)}`);
-  console.log(`✓ Generated ${path.relative(rootDir, defaultPath)}`);
+  fs.writeFileSync(path.join(assetsDir, 'gitlog-dark.svg'), darkSvg, 'utf8');
+  fs.writeFileSync(path.join(assetsDir, 'gitlog-light.svg'), lightSvg, 'utf8');
+  fs.writeFileSync(path.join(assetsDir, 'gitlog.svg'), darkSvg, 'utf8');
+  console.log('✓ Generated assets/gitlog-{dark,light}.svg');
 }
 
 main().catch(err => {
-  console.error('[git log] Fatal error:', err);
+  console.error('[gitlog] Fatal:', err);
   process.exit(0);
 });
