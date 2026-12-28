@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" width="100%" role="img" aria-label="htop-style system monitor showing Satvik-4web public repository count (26), commits in the last 30 days (38), language breakdown by bytes, and recently pushed repositories.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" width="100%" role="img" aria-label="htop-style system monitor showing Satvik-4web public repository count (27), commits in the last 30 days (44), language breakdown by bytes, and recently pushed repositories.">
   <title>System Monitor — htop</title>
-  <desc>Generated from GitHub API public data: 26 public repos, 38 commits in the last 30 days, last pushed portfolio (TODAY).</desc>
+  <desc>Generated from GitHub API public data: 27 public repos, 44 commits in the last 30 days, last pushed GradeGuard-AI (TODAY).</desc>
   <defs>
     
     <linearGradient id="wordmarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -109,46 +109,46 @@
       <g>
         <text x="44" y="148" font-size="12.5" font-weight="600" fill="#D8DEE9">Python</text>
         <rect x="160" y="137" width="310" height="12" rx="4" fill="#131A24" stroke="#192230" stroke-width="1"/>
-        <rect x="160" y="137" width="109" height="12" rx="4" fill="url(#barMint)">
+        <rect x="160" y="137" width="111" height="12" rx="4" fill="url(#barMint)">
           <animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" begin="0.0s" repeatCount="indefinite"/>
         </rect>
-        <text x="484" y="148" font-size="12" font-weight="700" fill="#5EEAD4">35.2%</text>
+        <text x="484" y="148" font-size="12" font-weight="700" fill="#5EEAD4">35.9%</text>
       </g>
     
       <g>
         <text x="44" y="179" font-size="12.5" font-weight="600" fill="#D8DEE9">TypeScript</text>
         <rect x="160" y="168" width="310" height="12" rx="4" fill="#131A24" stroke="#192230" stroke-width="1"/>
-        <rect x="160" y="168" width="95" height="12" rx="4" fill="url(#barPeriwinkle)">
+        <rect x="160" y="168" width="97" height="12" rx="4" fill="url(#barPeriwinkle)">
           <animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" begin="0.4s" repeatCount="indefinite"/>
         </rect>
-        <text x="484" y="179" font-size="12" font-weight="700" fill="#8AA2FF">30.8%</text>
+        <text x="484" y="179" font-size="12" font-weight="700" fill="#8AA2FF">31.4%</text>
       </g>
     
       <g>
         <text x="44" y="210" font-size="12.5" font-weight="600" fill="#D8DEE9">JavaScript</text>
         <rect x="160" y="199" width="310" height="12" rx="4" fill="#131A24" stroke="#192230" stroke-width="1"/>
-        <rect x="160" y="199" width="29" height="12" rx="4" fill="url(#barAmber)">
+        <rect x="160" y="199" width="28" height="12" rx="4" fill="url(#barAmber)">
           <animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" begin="0.8s" repeatCount="indefinite"/>
         </rect>
-        <text x="484" y="210" font-size="12" font-weight="700" fill="#F5C26B">9.2%</text>
+        <text x="484" y="210" font-size="12" font-weight="700" fill="#F5C26B">8.9%</text>
       </g>
     
       <g>
         <text x="44" y="241" font-size="12.5" font-weight="600" fill="#D8DEE9">C#</text>
         <rect x="160" y="230" width="310" height="12" rx="4" fill="#131A24" stroke="#192230" stroke-width="1"/>
-        <rect x="160" y="230" width="22" height="12" rx="4" fill="url(#barRose)">
+        <rect x="160" y="230" width="21" height="12" rx="4" fill="url(#barRose)">
           <animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" begin="1.2s" repeatCount="indefinite"/>
         </rect>
-        <text x="484" y="241" font-size="12" font-weight="700" fill="#FB7185">7.1%</text>
+        <text x="484" y="241" font-size="12" font-weight="700" fill="#FB7185">6.8%</text>
       </g>
     
       <g>
         <text x="44" y="272" font-size="12.5" font-weight="600" fill="#D8DEE9">PHP/Blade</text>
         <rect x="160" y="261" width="310" height="12" rx="4" fill="#131A24" stroke="#192230" stroke-width="1"/>
-        <rect x="160" y="261" width="22" height="12" rx="4" fill="url(#barMint)">
+        <rect x="160" y="261" width="21" height="12" rx="4" fill="url(#barMint)">
           <animate attributeName="opacity" values="0.65;1;0.65" dur="4.5s" begin="1.6s" repeatCount="indefinite"/>
         </rect>
-        <text x="484" y="272" font-size="12" font-weight="700" fill="#5EEAD4">7.0%</text>
+        <text x="484" y="272" font-size="12" font-weight="700" fill="#5EEAD4">6.8%</text>
       </g>
     
 
@@ -157,13 +157,13 @@
     <g>
       <rect x="560" y="122" width="240" height="68" rx="8" fill="#131A24" stroke="#1F2937" stroke-width="1"/>
       <text x="576" y="146" font-size="10.5" font-weight="600" fill="#4F5A6B" letter-spacing="1">PUBLIC REPOS</text>
-      <text x="576" y="174" font-size="22" font-weight="700" fill="#5EEAD4">26</text>
+      <text x="576" y="174" font-size="22" font-weight="700" fill="#5EEAD4">27</text>
     </g>
   
     <g>
       <rect x="816" y="122" width="240" height="68" rx="8" fill="#131A24" stroke="#1F2937" stroke-width="1"/>
       <text x="832" y="146" font-size="10.5" font-weight="600" fill="#4F5A6B" letter-spacing="1">COMMITS (30D)</text>
-      <text x="832" y="174" font-size="22" font-weight="700" fill="#F5C26B">38</text>
+      <text x="832" y="174" font-size="22" font-weight="700" fill="#F5C26B">44</text>
     </g>
   
     <g>
@@ -188,45 +188,45 @@
 
   
           <g>
-            <text x="54" y="352" font-size="12" font-weight="600" fill="#D8DEE9">portfolio</text>
-            <text x="410" y="352" font-size="12" fill="#8AA2FF">TypeScript</text>
-            <text x="640" y="352" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
+            <text x="54" y="352" font-size="12" font-weight="600" fill="#5EEAD4">GradeGuard-AI</text>
+            <text x="410" y="352" font-size="12" fill="#8AA2FF">Python</text>
+            <text x="640" y="352" font-size="11" font-weight="700" fill="#5EEAD4">LIVE</text>
             <text x="1044" y="352" font-size="11.5" fill="#7C8798" text-anchor="end">TODAY</text>
           </g>
         
           <g>
-            <text x="54" y="374" font-size="12" font-weight="600" fill="#5EEAD4">campus-verse</text>
-            <text x="410" y="374" font-size="12" fill="#8AA2FF">JavaScript</text>
-            <text x="640" y="374" font-size="11" font-weight="700" fill="#5EEAD4">LIVE</text>
-            <text x="1044" y="374" font-size="11.5" fill="#7C8798" text-anchor="end">4D AGO</text>
+            <text x="54" y="374" font-size="12" font-weight="600" fill="#D8DEE9">portfolio</text>
+            <text x="410" y="374" font-size="12" fill="#8AA2FF">TypeScript</text>
+            <text x="640" y="374" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
+            <text x="1044" y="374" font-size="11.5" fill="#7C8798" text-anchor="end">1D AGO</text>
           </g>
         
           <g>
-            <text x="54" y="396" font-size="12" font-weight="600" fill="#D8DEE9">SceneNav-AI</text>
-            <text x="410" y="396" font-size="12" fill="#8AA2FF">Python</text>
-            <text x="640" y="396" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
-            <text x="1044" y="396" font-size="11.5" fill="#7C8798" text-anchor="end">7D AGO</text>
+            <text x="54" y="396" font-size="12" font-weight="600" fill="#5EEAD4">campus-verse</text>
+            <text x="410" y="396" font-size="12" fill="#8AA2FF">JavaScript</text>
+            <text x="640" y="396" font-size="11" font-weight="700" fill="#5EEAD4">LIVE</text>
+            <text x="1044" y="396" font-size="11.5" fill="#7C8798" text-anchor="end">5D AGO</text>
           </g>
         
           <g>
-            <text x="54" y="418" font-size="12" font-weight="600" fill="#D8DEE9">coframe</text>
+            <text x="54" y="418" font-size="12" font-weight="600" fill="#D8DEE9">SceneNav-AI</text>
             <text x="410" y="418" font-size="12" fill="#8AA2FF">Python</text>
             <text x="640" y="418" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
-            <text x="1044" y="418" font-size="11.5" fill="#7C8798" text-anchor="end">7D AGO</text>
+            <text x="1044" y="418" font-size="11.5" fill="#7C8798" text-anchor="end">8D AGO</text>
           </g>
         
           <g>
-            <text x="54" y="440" font-size="12" font-weight="600" fill="#D8DEE9">rally</text>
+            <text x="54" y="440" font-size="12" font-weight="600" fill="#D8DEE9">coframe</text>
             <text x="410" y="440" font-size="12" fill="#8AA2FF">Python</text>
             <text x="640" y="440" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
-            <text x="1044" y="440" font-size="11.5" fill="#7C8798" text-anchor="end">24D AGO</text>
+            <text x="1044" y="440" font-size="11.5" fill="#7C8798" text-anchor="end">8D AGO</text>
           </g>
         
           <g>
-            <text x="54" y="462" font-size="12" font-weight="600" fill="#D8DEE9">matinee-movie-recommender</text>
+            <text x="54" y="462" font-size="12" font-weight="600" fill="#D8DEE9">rally</text>
             <text x="410" y="462" font-size="12" fill="#8AA2FF">Python</text>
             <text x="640" y="462" font-size="11" font-weight="700" fill="#4F5A6B">PUBLIC</text>
-            <text x="1044" y="462" font-size="11.5" fill="#7C8798" text-anchor="end">24D AGO</text>
+            <text x="1044" y="462" font-size="11.5" fill="#7C8798" text-anchor="end">25D AGO</text>
           </g>
         
 </svg>

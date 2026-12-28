@@ -99,65 +99,65 @@
   
           <g>
             <text x="44" y="132" font-size="13" font-weight="700" fill="#5EEAD4">* </text>
-            <text x="66" y="132" font-size="12.5" font-weight="700" fill="#F5C26B">51e6170</text>
-            <text x="142" y="132" font-size="12" font-weight="600" fill="#8AA2FF">portfolio</text>
-            <text x="336" y="132" font-size="12.5" fill="#D8DEE9">polish: fill simulator panels cleanly, add live GitHub …</text>
+            <text x="66" y="132" font-size="12.5" font-weight="700" fill="#F5C26B">79c2431</text>
+            <text x="142" y="132" font-size="12" font-weight="600" fill="#8AA2FF">GradeGuard-AI</text>
+            <text x="336" y="132" font-size="12.5" fill="#D8DEE9">fix: disable HTML caching across deploys and fix mobile…</text>
             <text x="1056" y="132" font-size="11.5" fill="#4F5A6B" text-anchor="end">today</text>
           </g>
         
           <g>
             <text x="44" y="161" font-size="13" font-weight="700" fill="#8AA2FF">| </text>
-            <text x="66" y="161" font-size="12.5" font-weight="700" fill="#F5C26B">bc714b8</text>
-            <text x="142" y="161" font-size="12" font-weight="600" fill="#8AA2FF">campus-verse</text>
-            <text x="336" y="161" font-size="12.5" fill="#D8DEE9">chore: remove duplicate About ELC card from dashboard g…</text>
-            <text x="1056" y="161" font-size="11.5" fill="#4F5A6B" text-anchor="end">4d ago</text>
+            <text x="66" y="161" font-size="12.5" font-weight="700" fill="#F5C26B">656dd7c</text>
+            <text x="142" y="161" font-size="12" font-weight="600" fill="#8AA2FF">GradeGuard-AI</text>
+            <text x="336" y="161" font-size="12.5" fill="#D8DEE9">polish: production security headers, zero-aborted prelo…</text>
+            <text x="1056" y="161" font-size="11.5" fill="#4F5A6B" text-anchor="end">today</text>
           </g>
         
           <g>
             <text x="44" y="190" font-size="13" font-weight="700" fill="#F5C26B">| </text>
-            <text x="66" y="190" font-size="12.5" font-weight="700" fill="#F5C26B">af74427</text>
-            <text x="142" y="190" font-size="12" font-weight="600" fill="#8AA2FF">campus-verse</text>
-            <text x="336" y="190" font-size="12.5" fill="#D8DEE9">style: upgrade About ELC dashboard card with glowing El…</text>
-            <text x="1056" y="190" font-size="11.5" fill="#4F5A6B" text-anchor="end">4d ago</text>
+            <text x="66" y="190" font-size="12.5" font-weight="700" fill="#F5C26B">51e6170</text>
+            <text x="142" y="190" font-size="12" font-weight="600" fill="#8AA2FF">portfolio</text>
+            <text x="336" y="190" font-size="12.5" fill="#D8DEE9">polish: fill simulator panels cleanly, add live GitHub …</text>
+            <text x="1056" y="190" font-size="11.5" fill="#4F5A6B" text-anchor="end">1d ago</text>
           </g>
         
           <g>
             <text x="44" y="219" font-size="13" font-weight="700" fill="#5EEAD4">| </text>
-            <text x="66" y="219" font-size="12.5" font-weight="700" fill="#F5C26B">493830c</text>
-            <text x="142" y="219" font-size="12" font-weight="600" fill="#8AA2FF">SceneNav-AI</text>
-            <text x="336" y="219" font-size="12.5" fill="#D8DEE9">Merge pull request #1 from Satvik-4web/production-readi…</text>
-            <text x="1056" y="219" font-size="11.5" fill="#4F5A6B" text-anchor="end">1w ago</text>
+            <text x="66" y="219" font-size="12.5" font-weight="700" fill="#F5C26B">bc714b8</text>
+            <text x="142" y="219" font-size="12" font-weight="600" fill="#8AA2FF">campus-verse</text>
+            <text x="336" y="219" font-size="12.5" fill="#D8DEE9">chore: remove duplicate About ELC card from dashboard g…</text>
+            <text x="1056" y="219" font-size="11.5" fill="#4F5A6B" text-anchor="end">5d ago</text>
           </g>
         
           <g>
             <text x="44" y="248" font-size="13" font-weight="700" fill="#8AA2FF">| </text>
-            <text x="66" y="248" font-size="12.5" font-weight="700" fill="#F5C26B">a5d647b</text>
-            <text x="142" y="248" font-size="12" font-weight="600" fill="#8AA2FF">SceneNav-AI</text>
-            <text x="336" y="248" font-size="12.5" fill="#D8DEE9">Exclude archived match jobs from Vercel builds</text>
-            <text x="1056" y="248" font-size="11.5" fill="#4F5A6B" text-anchor="end">1w ago</text>
+            <text x="66" y="248" font-size="12.5" font-weight="700" fill="#F5C26B">af74427</text>
+            <text x="142" y="248" font-size="12" font-weight="600" fill="#8AA2FF">campus-verse</text>
+            <text x="336" y="248" font-size="12.5" fill="#D8DEE9">style: upgrade About ELC dashboard card with glowing El…</text>
+            <text x="1056" y="248" font-size="11.5" fill="#4F5A6B" text-anchor="end">5d ago</text>
           </g>
         
           <g>
             <text x="44" y="277" font-size="13" font-weight="700" fill="#FB7185">| </text>
-            <text x="66" y="277" font-size="12.5" font-weight="700" fill="#F5C26B">2ec6e98</text>
-            <text x="142" y="277" font-size="12" font-weight="600" fill="#8AA2FF">rally</text>
-            <text x="336" y="277" font-size="12.5" fill="#D8DEE9">feat: upgrade RALLY 3.0 with local Whisper, AudioWorkle…</text>
-            <text x="1056" y="277" font-size="11.5" fill="#4F5A6B" text-anchor="end">3w ago</text>
+            <text x="66" y="277" font-size="12.5" font-weight="700" fill="#F5C26B">493830c</text>
+            <text x="142" y="277" font-size="12" font-weight="600" fill="#8AA2FF">SceneNav-AI</text>
+            <text x="336" y="277" font-size="12.5" fill="#D8DEE9">Merge pull request #1 from Satvik-4web/production-readi…</text>
+            <text x="1056" y="277" font-size="11.5" fill="#4F5A6B" text-anchor="end">1w ago</text>
           </g>
         
           <g>
             <text x="44" y="306" font-size="13" font-weight="700" fill="#5EEAD4">| </text>
-            <text x="66" y="306" font-size="12.5" font-weight="700" fill="#F5C26B">8db6a54</text>
-            <text x="142" y="306" font-size="12" font-weight="600" fill="#8AA2FF">matinee-movie-recomm…</text>
-            <text x="336" y="306" font-size="12.5" fill="#D8DEE9">Integrate Matinee-Final (2): recommendation mode select…</text>
-            <text x="1056" y="306" font-size="11.5" fill="#4F5A6B" text-anchor="end">3w ago</text>
+            <text x="66" y="306" font-size="12.5" font-weight="700" fill="#F5C26B">a5d647b</text>
+            <text x="142" y="306" font-size="12" font-weight="600" fill="#8AA2FF">SceneNav-AI</text>
+            <text x="336" y="306" font-size="12.5" fill="#D8DEE9">Exclude archived match jobs from Vercel builds</text>
+            <text x="1056" y="306" font-size="11.5" fill="#4F5A6B" text-anchor="end">1w ago</text>
           </g>
         
           <g>
             <text x="44" y="335" font-size="13" font-weight="700" fill="#F5C26B">| </text>
-            <text x="66" y="335" font-size="12.5" font-weight="700" fill="#F5C26B">72a2a8c</text>
-            <text x="142" y="335" font-size="12" font-weight="600" fill="#8AA2FF">portfolio</text>
-            <text x="336" y="335" font-size="12.5" fill="#D8DEE9">feat: sync latest resume, add COFRAME/RALLY/NBA SAR/Ama…</text>
+            <text x="66" y="335" font-size="12.5" font-weight="700" fill="#F5C26B">2ec6e98</text>
+            <text x="142" y="335" font-size="12" font-weight="600" fill="#8AA2FF">rally</text>
+            <text x="336" y="335" font-size="12.5" fill="#D8DEE9">feat: upgrade RALLY 3.0 with local Whisper, AudioWorkle…</text>
             <text x="1056" y="335" font-size="11.5" fill="#4F5A6B" text-anchor="end">3w ago</text>
           </g>
         
